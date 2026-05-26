@@ -2,7 +2,7 @@
 
 AquaIntel is a Windows Forms application built in C# that works as a tactical fishing intelligence system. The app tracks fish species, fishing locations, pollution threat levels, hot fishing zones, GPS-ready coordinates, catch history, and captain ranking.
 
-. Features
+. Feature improvments
 
 - Fish database
 - Fishing location database
