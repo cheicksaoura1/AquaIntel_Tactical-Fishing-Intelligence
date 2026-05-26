@@ -17,17 +17,21 @@ namespace AquaIntel_Tactical_Fishing_Intelligence
         {
             string fishName = txtSearch.Text;
 
-            string message = manager.AddCatch(fishName);
-
-            lblOutput.Text = message;
-
             Fish fish = manager.FishList.Find(f => f.Name.ToLower() == fishName.ToLower());
-
 
             if (fish != null)
             {
+                string message = manager.AddCatch(fishName);
+
+                lblOutput.Text = message;
+
                 totalPoints += fish.Points;
+
                 UpdateCaptainRank();
+            }
+            else
+            {
+                lblOutput.Text = "Fish not found.";
             }
         }
 
@@ -56,6 +60,8 @@ namespace AquaIntel_Tactical_Fishing_Intelligence
             dataGridView1.DataSource = manager.SearchFish(search);
 
             lblOutput.Text = "Search completed.";
+
+            txtSearch.Clear();
         }
 
         private void btnStats_Click(object sender, EventArgs e)
